@@ -1,0 +1,16 @@
+//- «Timeless»: повноширинне зображення (BLOCK SIZE, FILL WIDTH) і текст на кремовому фоні
+section#about.about.l-section.l-section--spaced(aria-labelledby='about-title')
+  +picture(
+    'banner-beosystem',
+    [720, 1080, 1440],
+    '100vw',
+    'Beosystem turntable with an open smoked lid and a copper speaker on a light wooden sideboard',
+    { width: 1440, height: 1440, pictureClass: 'banner', imgClass: 'banner__img' },
+  )
+  .about__body
+    .l-grid
+      +section-title('about-title', 'Timeless, for 50 years and counting').about__title
+      p.about__text.
+        Bang &amp; Olufsen is expanding its Recreated Classics Program with the launch of
+        Beosystems – a limited edition music system that transcends time by bridging the gap
+        between one of our iconic designs from 1972 and today’s cutting-edge digital technology.

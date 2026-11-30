@@ -1,0 +1,35 @@
+@use '../abstracts' as *;
+
+// Секція «Timeless, for 50 years and counting» на кремовому фоні
+.about {
+  &__body {
+    padding-block: var(--about-py);
+    background-color: var(--color-cream);
+  }
+
+  &__title {
+    grid-column: 1 / -1;
+
+    @include mq(md) {
+      grid-column: 1 / span 3;
+    }
+
+    @include mq(lg) {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  &__text {
+    grid-column: 1 / -1;
+    margin-top: 24px;
+
+    @include mq(md) {
+      grid-column: 4 / span 3;
+      margin-top: 0;
+    }
+
+    @include mq(lg) {
+      grid-column: 8 / span 5;
+    }
+  }
+}
