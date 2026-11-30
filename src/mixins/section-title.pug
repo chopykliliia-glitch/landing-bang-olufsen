@@ -1,0 +1,9 @@
+//- Заголовок секції h2. lines — масив рядків (явні переноси з макета) або один рядок
+mixin section-title(id, lines)
+  - const list = Array.isArray(lines) ? lines : [lines];
+  h2.section-title(id=id)&attributes(attributes)
+    each line, i in list
+      if list.length > 1
+        span.section-title__line= line
+      else
+        = line

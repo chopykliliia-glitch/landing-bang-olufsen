@@ -1,0 +1,19 @@
+//- Категорія: два зображення (на мобільному — квадратний кадр, art direction) і назва
+mixin category(item)
+  - const sizes = '(min-width: 1260px) 498px, calc((100vw - 168px) / 2)';
+  article.category&attributes(attributes)
+    .category__gallery
+      each image in item.images
+        +picture(image.name, [498, 996], sizes, image.alt, {
+          width: 996,
+          height: 648,
+          pictureClass: 'category__picture',
+          imgClass: 'category__img',
+          art: {
+            name: `${image.name}-sm`,
+            widths: [130, 260],
+            sizes: 'calc((100vw - 60px) / 2)',
+            media: '(min-width: 744px)',
+          },
+        })
+    h3.category__title= item.title

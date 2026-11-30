@@ -1,0 +1,35 @@
+//- Адаптивне зображення: AVIF → WebP → JPEG, srcset + sizes, width/height проти зсуву макета.
+//-   name   — ім'я файлу без ширини й розширення (product-beoplay-hx)
+//-   widths — доступні ширини за зростанням: [600, 1200]
+//-   sizes  — атрибут sizes
+//-   alt    — альтернативний текст
+//-   opts   — { width, height, eager, pictureClass, imgClass,
+//-              art: { name, widths, sizes, media } — інший кадр для вузьких екранів }
+//- Шлях /src/assets/images/… Vite перепише на хешовані файли в dist.
+mixin picture(name, widths, sizes, alt, opts = {})
+  - const dir = '/src/assets/images/';
+  - const srcset = (file, list, ext) => list.map((w) => `${dir}${file}-${w}.${ext} ${w}w`).join(', ');
+  - const largest = widths[widths.length - 1];
+  - const art = opts.art;
+  picture(class=opts.pictureClass)
+    each ext in ['avif', 'webp']
+      if art
+        //- Mobile first: широкий кадр — для media, вузький — за замовчуванням
+        source(media=art.media, type=`image/${ext}`, srcset=srcset(name, widths, ext), sizes=sizes)
+        source(type=`image/${ext}`, srcset=srcset(art.name, art.widths, ext), sizes=art.sizes)
+      else
+        source(type=`image/${ext}`, srcset=srcset(name, widths, ext), sizes=sizes)
+    if art
+      source(media=art.media, type='image/jpeg', srcset=srcset(name, widths, 'jpg'), sizes=sizes)
+    img(
+      class=opts.imgClass,
+      src=art ? `${dir}${art.name}-${art.widths[art.widths.length - 1]}.jpg` : `${dir}${name}-${largest}.jpg`,
+      srcset=art ? srcset(art.name, art.widths, 'jpg') : srcset(name, widths, 'jpg'),
+      sizes=art ? art.sizes : sizes,
+      alt=alt,
+      width=opts.width,
+      height=opts.height,
+      loading=opts.eager ? false : 'lazy',
+      fetchpriority=opts.eager ? 'high' : false,
+      decoding='async'
+    )

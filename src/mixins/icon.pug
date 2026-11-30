@@ -1,0 +1,10 @@
+//- Іконка зі спрайта (src/includes/sprite.svg). Колір — через currentColor.
+//- Розмір задає CSS (змінна --icon), тому тут лише viewBox-незалежні атрибути.
+mixin icon(name)
+  case name
+    when 'logo'
+      svg(width='228', height='24', aria-hidden='true', focusable='false')&attributes(attributes)
+        use(href='#i-logo')
+    default
+      svg(width='24', height='24', aria-hidden='true', focusable='false')&attributes(attributes)
+        use(href=`#i-${name}`)

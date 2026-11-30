@@ -1,0 +1,17 @@
+//- Кнопка-посилання або кнопка форми.
+//-   +button('View all', '#categories')(class='categories__more')
+//-   +button('Send')(type='submit')   — без href виводиться <button>
+//- block — необов'язковий вкладений вміст замість label
+mixin button(label, href)
+  if href
+    a.button(href=href)&attributes(attributes)
+      if block
+        block
+      else
+        = label
+  else
+    button.button&attributes(attributes)
+      if block
+        block
+      else
+        = label

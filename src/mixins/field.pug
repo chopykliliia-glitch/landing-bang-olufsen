@@ -1,0 +1,24 @@
+//- Поле форми з візуально прихованим підписом.
+//-   +field({ name: 'email', label: 'Email', type: 'email', autocomplete: 'email' })
+mixin field(opts)
+  - const id = `field-${opts.name}`;
+  - const isTextarea = opts.type === 'textarea';
+  .field(class={ 'field--textarea': isTextarea })&attributes(attributes)
+    label.is-visually-hidden(for=id)= opts.label
+    if isTextarea
+      textarea.field__control(
+        id=id,
+        name=opts.name,
+        placeholder=opts.label,
+        required=opts.required,
+        rows='5'
+      )
+    else
+      input.field__control(
+        id=id,
+        type=opts.type,
+        name=opts.name,
+        placeholder=opts.label,
+        autocomplete=opts.autocomplete,
+        required=opts.required
+      )

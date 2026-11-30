@@ -1,0 +1,21 @@
+//- Іконка бургер-меню інлайном: три лінії — окремі елементи, щоб стан hover
+//- (коротші верхня й нижня лінії) задавався стилями, а не окремою картинкою
+mixin burger-icon
+  svg.icon-button__icon(
+    viewBox='0 0 24 24',
+    width='24',
+    height='24',
+    aria-hidden='true',
+    focusable='false'
+  )
+    each line in ['top', 'middle', 'bottom']
+      - const y = { top: 6, middle: 11, bottom: 16 }[line];
+      rect.burger__line(
+        class=`burger__line--${line}`,
+        x='3',
+        y=y,
+        width='18',
+        height='2',
+        rx='1',
+        fill='currentColor'
+      )
