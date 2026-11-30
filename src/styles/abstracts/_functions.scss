@@ -1,0 +1,13 @@
+@use 'sass:math';
+@use 'sass:map';
+@use 'tokens';
+
+// px → rem (за замовчуванням 1rem = 16px). rem(18) → 1.125rem
+@function rem($px, $base: 16) {
+  @return math.div($px, $base) * 1rem;
+}
+
+// Значення параметра сітки для брейкпоінта: grid('columns', md) → 6
+@function grid($key, $bp: 'base') {
+  @return map.get(tokens.$grid, $bp, $key);
+}

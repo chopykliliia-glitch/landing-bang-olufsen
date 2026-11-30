@@ -1,0 +1,137 @@
+// Дизайн-токени макета B&O (Figma, сторінка «v2 B&O», режим Inspect).
+// Тут вони живуть як SCSS-map-и; у theme/_root.scss з них генеруються CSS custom properties.
+// Модуль не генерує CSS.
+
+// Кольори (Figma → Inspect → Colors)
+$colors: (
+  'text': #1b2129,
+  'text-contact': #191919,
+  'muted': #7e7e83,
+  'label': #9393a3,
+  'accent': #f98921,
+  'accent-pressed': #010810,
+  'surface': #f9f9f9,
+  'cream': #fcfaef,
+  'border': #dbdbdb,
+  'error': #fc4646,
+  'white': #fff,
+);
+
+// Гарнітури
+$fonts: (
+  'base': (
+    'Manrope',
+    arial,
+    sans-serif,
+  ),
+  // Inter у макеті використано лише для номера телефону в стані hover шапки
+  'phone': (
+    'Inter',
+    arial,
+    sans-serif,
+  ),
+);
+
+// Накреслення (лише ті, що є в макеті)
+$font-weights: (
+  'regular': 400,
+  'bold': 700,
+);
+
+// Модульна сітка (фрейми Grid / Info): колонки, gutter, поля, максимальна ширина
+$grid: (
+  'base': (
+    'columns': 2,
+    'gutter': 20px,
+    'margin': 20px,
+  ),
+  'md': (
+    'columns': 6,
+    'gutter': 24px,
+    'margin': 72px,
+  ),
+  'lg': (
+    'columns': 12,
+    'gutter': 24px,
+    'margin': 120px,
+  ),
+);
+$grid-max-width: 1260px;
+
+// Значення, що не залежать від ширини екрана
+$static: (
+  'radius-sm': 4px,
+  'radius': 8px,
+  'control-h': 48px,
+  'button-h': 56px,
+  'fs-body': 16px,
+  'lh-body': 22px,
+  'ls-body': 0.15px,
+  'fs-small': 14px,
+  'lh-small': 20px,
+  'fs-card-title': 18px,
+  'lh-card-title': 24px,
+  'card-text-w': 280px,
+  'fs-menu': 22px,
+  'lh-menu': 30px,
+  'ls-caps': 2px,
+  'focus': (
+    2px solid var(--color-accent),
+  ),
+);
+
+// Значення, що змінюються за брейкпоінтами (mobile first: base → md → lg)
+$responsive: (
+  'base': (
+    'fs-h1': 36px,
+    'fs-h2': 32px,
+    'fs-category': 18px,
+    'lh-category': 24px,
+    'header-h': 72px,
+    'icon': 24px,
+    'header-gap': 24px,
+    'logo-w': 152px,
+    'logo-h': 16px,
+    'hero-h': 568px,
+    'hero-pb': 40px,
+    'banner-h': 200px,
+    'banner-pos': 72%,
+    'section-gap': 64px,
+    'section-gap-lg': 96px,
+    'title-gap': 48px,
+    'stack-gap': 40px,
+    'about-py': 48px,
+    'contacts-gap': 48px,
+    'menu-pt': 28px,
+  ),
+  'md': (
+    'fs-h1': 48px,
+    'fs-h2': 40px,
+    'fs-category': 24px,
+    'lh-category': 32px,
+    'header-h': 96px,
+    'icon': 32px,
+    'header-gap': 32px,
+    'logo-w': 228px,
+    'logo-h': 24px,
+    'hero-h': 993px,
+    'hero-pb': 64px,
+    'banner-h': 400px,
+    'banner-pos': 70%,
+    'section-gap': 120px,
+    'section-gap-lg': 120px,
+    'title-gap': 56px,
+    'stack-gap': 56px,
+    'about-py': 120px,
+    'contacts-gap': 80px,
+    'menu-pt': 52px,
+  ),
+  'lg': (
+    'fs-h1': 56px,
+    'fs-h2': 48px,
+    'hero-h': 720px,
+    'banner-h': 460px,
+    'banner-pos': 79%,
+    'contacts-gap': 0,
+  ),
+);

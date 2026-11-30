@@ -1,0 +1,19 @@
+@use 'sass:map';
+
+// Брейкпоінти = ширини фреймів макета: 320 (база), 744, 1260
+$breakpoints: (
+  'md': 744px,
+  'lg': 1260px,
+);
+
+// Mobile first: усередині лише min-width.
+// Використання: @include mq(md) { ... }
+@mixin mq($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Невідомий брейкпоінт "#{$name}". Доступні: #{map.keys($breakpoints)}';
+  }
+
+  @media (min-width: map.get($breakpoints, $name)) {
+    @content;
+  }
+}

@@ -1,0 +1,53 @@
+// Візуально прихований, але доступний для скрінрідерів елемент
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Видимий фокус з клавіатури; зсув можна змінити параметром
+@mixin focus-ring($offset: 4px) {
+  outline: var(--focus);
+  outline-offset: $offset;
+}
+
+// Типографіка з токенів: розмір, міжрядковий інтервал, насиченість
+@mixin type($size, $line-height: 1, $weight: 700, $letter-spacing: 0) {
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+}
+
+// Прибирає стандартний вигляд посилання / кнопки, лишаючи доступність
+@mixin reset-control {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+// Квадратна іконка-кнопка розміру --icon
+@mixin icon-box($size: var(--icon)) {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: $size;
+  height: $size;
+}
+
+// Анімації лише для користувачів без prefers-reduced-motion: reduce
+@mixin transition-safe($values...) {
+  @media (prefers-reduced-motion: no-preference) {
+    transition: $values;
+  }
+}
