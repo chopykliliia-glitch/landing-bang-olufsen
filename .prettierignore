@@ -1,0 +1,7 @@
+dist
+node_modules
+package-lock.json
+src/assets/images
+src/assets/images-src
+src/includes/sprite.svg
+src/assets/favicon.svg
