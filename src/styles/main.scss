@@ -1,0 +1,8 @@
+// Єдина точка входу. Порядок підключення — за категоріями SMACSS:
+// base → layout → modules → state. Theme (custom properties) іде першою,
+// бо всі інші шари читають з неї змінні. abstracts CSS не генерує.
+@use 'theme';
+@use 'base';
+@use 'layout';
+@use 'modules';
+@use 'state';

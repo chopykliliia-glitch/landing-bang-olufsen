@@ -1,0 +1,32 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+// Виводить map як CSS custom properties: ('gutter': 20px) → --gutter: 20px;
+@mixin emit-vars($vars, $prefix: '') {
+  @each $name, $value in $vars {
+    --#{$prefix}#{$name}: #{$value};
+  }
+}
+
+// Токени з abstracts/_tokens.scss → CSS custom properties.
+// Модулі використовують їх через var(--…); на брейкпоінтах змінюються лише значення.
+:root {
+  @include emit-vars($colors, 'color-');
+  @include emit-vars($fonts, 'font-');
+  @include emit-vars($font-weights, 'fw-');
+  @include emit-vars($static);
+  @include emit-vars(map.get($grid, 'base'), 'grid-');
+  @include emit-vars(map.get($responsive, 'base'));
+
+  --grid-max-width: #{$grid-max-width};
+
+  @include mq(md) {
+    @include emit-vars(map.get($grid, 'md'), 'grid-');
+    @include emit-vars(map.get($responsive, 'md'));
+  }
+
+  @include mq(lg) {
+    @include emit-vars(map.get($grid, 'lg'), 'grid-');
+    @include emit-vars(map.get($responsive, 'lg'));
+  }
+}
