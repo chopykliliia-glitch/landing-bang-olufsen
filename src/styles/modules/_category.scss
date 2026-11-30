@@ -1,0 +1,43 @@
+@use '../abstracts' as *;
+
+// Категорія: два зображення продуктів на світлому фоні + назва.
+// Зображення займають по половині колонок сітки: 1+1 / 3+3 / 6+6.
+.category {
+  &__gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--grid-gutter);
+  }
+
+  &__picture {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+
+    @include mq(md) {
+      border-radius: 0;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+
+    @include mq(md) {
+      aspect-ratio: 288 / 184;
+    }
+
+    @include mq(lg) {
+      aspect-ratio: 498 / 324;
+    }
+  }
+
+  &__title {
+    @include type(var(--fs-category), normal);
+
+    margin-top: 17px;
+  }
+}

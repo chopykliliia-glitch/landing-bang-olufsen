@@ -1,0 +1,8 @@
+section#categories.categories.l-section.l-section--spaced(aria-labelledby='categories-title')
+  .l-grid
+    +section-title('categories-title', ['Sound. Vision.', 'It’s your pick.']).categories__title
+    ul.categories__list
+      each item in categories
+        li
+          +category(item)
+    +button('View all', '#categories').categories__more

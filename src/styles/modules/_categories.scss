@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+// Секція «Sound. Vision. It's your pick.»: категорії та кнопка View all
+.categories {
+  &__title {
+    grid-column: 1 / -1;
+  }
+
+  &__list {
+    display: grid;
+    grid-column: 1 / -1;
+    row-gap: var(--stack-gap);
+    margin-top: var(--title-gap);
+  }
+
+  &__more {
+    grid-column: span 2;
+    margin-top: var(--stack-gap);
+
+    @include mq(md) {
+      grid-column: span 6;
+    }
+
+    @include mq(lg) {
+      grid-column: span 4;
+    }
+  }
+}

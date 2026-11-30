@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+// Кнопка / посилання-кнопка. Стани з фрейму Buttons & inputs:
+// default — помаранчева, hover — темна, pressed (:active) — майже чорна.
+.button {
+  @include reset-control;
+  @include type(var(--fs-body), var(--lh-body));
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--button-h);
+  padding: 0 32px;
+  border-radius: var(--radius);
+  color: var(--color-white);
+  text-align: center;
+  background-color: var(--color-accent);
+
+  @include transition-safe(background-color 0.2s ease);
+
+  &:hover {
+    background-color: var(--color-text);
+  }
+
+  &:active {
+    background-color: var(--color-accent-pressed);
+  }
+
+  &--block {
+    display: flex;
+    width: 100%;
+  }
+}
