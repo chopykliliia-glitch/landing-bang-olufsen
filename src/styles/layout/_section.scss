@@ -1,0 +1,8 @@
+// Вертикальний ритм секцій: відступи між великими областями сторінки
+.l-section {
+  margin-top: var(--section-gap);
+
+  &--spaced {
+    margin-top: var(--section-gap-lg);
+  }
+}

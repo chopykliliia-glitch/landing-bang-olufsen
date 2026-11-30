@@ -1,0 +1,7 @@
+// Контейнер: максимальна ширина макета (1260px) і поля сітки з токенів
+.l-container {
+  width: 100%;
+  max-width: var(--grid-max-width);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}

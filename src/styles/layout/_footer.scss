@@ -1,0 +1,5 @@
+// Нижня область сторінки (секція контактів) з відступом до кінця сторінки
+.l-footer {
+  margin-top: var(--section-gap);
+  padding-bottom: var(--section-gap);
+}

@@ -1,0 +1,6 @@
+// Шапка лежить поверх hero-зображення
+.l-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+}
