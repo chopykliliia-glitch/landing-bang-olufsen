@@ -1,0 +1,27 @@
+extends ../layouts/main
+
+block title
+  title Bang &amp; Olufsen — speakers, headphones and sound systems
+
+//- append: додаємо до блоку макета, не замінюючи його вміст
+block append meta
+  meta(
+    name='description',
+    content='Bang & Olufsen speakers, headphones and soundbars: Beosound A5, Beoplay HX, Beosound Theatre and the limited edition Beosystem.'
+  )
+  meta(property='og:type', content='website')
+  meta(property='og:title', content='Bang & Olufsen — Your senses. Set free.')
+  meta(
+    property='og:description',
+    content='Speakers, headphones and sound systems designed to last for generations.'
+  )
+
+//- prepend: шрифти мають іти перед основним стилем
+block prepend styles
+  include ../includes/fonts
+
+block content
+  include ../components/sections/hero
+  include ../components/sections/recommended
+  include ../components/sections/categories
+  include ../components/sections/about

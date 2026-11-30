@@ -1,0 +1,30 @@
+doctype html
+//- doctype стоїть першим, щоб Pug генерував HTML5-синтаксис (без «/>») і в міксинах
+include ../data/index
+include ../mixins/index
+
+html(lang='en')
+  head
+    block meta
+      include ../includes/head
+    block title
+      title= site.name
+    block styles
+      link(rel='stylesheet', href='/src/styles/main.scss')
+
+  body
+    //- SVG-спрайт: логотип та іконки підключаються через <use>
+    include ../includes/sprite.svg
+
+    a.skip-link(href='#main') Skip to content
+
+    include ../components/header
+    include ../components/menu
+
+    main#main
+      block content
+
+    include ../components/footer
+
+    block scripts
+      //- Робота виконується без JavaScript; блок лишено для сторінок, яким він знадобиться
