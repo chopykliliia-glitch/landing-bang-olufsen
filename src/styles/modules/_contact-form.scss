@@ -1,0 +1,11 @@
+@use '../abstracts' as *;
+
+// Форма зворотного зв'язку: поля з кроком 16px і кнопка Send
+.contact-form {
+  display: grid;
+  gap: 16px;
+
+  &__submit {
+    margin-top: 16px;
+  }
+}

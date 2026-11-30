@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+// Секція «Contact us»: форма (6 колонок) і контакти (з 8-ї колонки) на десктопі,
+// на мобільному й планшеті — одне під одним
+.contact {
+  &__title {
+    grid-column: 1 / -1;
+  }
+
+  &__form {
+    grid-column: 1 / -1;
+    margin-top: var(--title-gap);
+
+    @include mq(lg) {
+      grid-column: 1 / span 6;
+    }
+  }
+
+  &__contacts {
+    grid-column: 1 / -1;
+    margin-top: var(--contacts-gap);
+
+    @include mq(lg) {
+      grid-column: 8 / span 5;
+      margin-top: var(--title-gap);
+    }
+  }
+}

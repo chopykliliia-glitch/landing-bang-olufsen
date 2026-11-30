@@ -1,0 +1,33 @@
+@use '../abstracts' as *;
+
+// Контакти: телефон, email, адреса (підпис + значення)
+.contacts {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+
+  &__item {
+    display: grid;
+    gap: 8px;
+  }
+
+  &__label {
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+    color: var(--color-label);
+  }
+
+  &__value {
+    color: var(--color-text-contact);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &--address {
+      line-height: 23px;
+    }
+
+    &--link:hover {
+      text-decoration: underline;
+    }
+  }
+}

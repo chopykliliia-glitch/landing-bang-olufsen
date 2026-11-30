@@ -1,0 +1,57 @@
+@use '../abstracts' as *;
+
+// Поле вводу. Стани з фрейму Buttons & inputs:
+// default, hover (сіра рамка), active / focus (помаранчева рамка 2px), filled.
+.field {
+  display: block;
+
+  &__control {
+    display: block;
+    width: 100%;
+    height: var(--control-h);
+    padding: 13px 15px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    outline: none;
+
+    @include transition-safe(border-color 0.2s ease, box-shadow 0.2s ease);
+
+    &::placeholder {
+      color: var(--color-muted);
+      opacity: 1;
+    }
+
+    &:hover {
+      border-color: var(--color-border);
+    }
+
+    &:hover::placeholder {
+      color: var(--color-text);
+    }
+
+    &:focus,
+    &:focus-visible {
+      border-color: var(--color-accent);
+      box-shadow: inset 0 0 0 1px var(--color-accent);
+    }
+
+    // заповнене поле: без рамки, темний текст
+    &:not(:placeholder-shown, :focus) {
+      border-color: transparent;
+    }
+
+    // валідація засобами HTML: підсвічуємо лише після взаємодії користувача
+    &:user-invalid {
+      border-color: var(--color-error);
+    }
+  }
+
+  &--textarea &__control {
+    height: 148px;
+    resize: vertical;
+  }
+}
