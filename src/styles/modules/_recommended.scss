@@ -1,0 +1,26 @@
+@use '../abstracts' as *;
+
+// Секція Recommended: розміщує заголовок і картки по колонках сітки (мікси)
+.recommended {
+  &__title {
+    grid-column: 1 / -1;
+  }
+
+  &__list {
+    row-gap: var(--stack-gap);
+    margin-top: var(--title-gap);
+  }
+
+  // мобільний: 2 колонки з 2, планшет: 6 з 6, десктоп: 4 з 12
+  &__item {
+    grid-column: span 2;
+
+    @include mq(md) {
+      grid-column: span 6;
+    }
+
+    @include mq(lg) {
+      grid-column: span 4;
+    }
+  }
+}

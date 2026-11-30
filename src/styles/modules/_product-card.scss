@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+// Картка товару з блоку Recommended
+.product-card {
+  &__picture {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+  }
+
+  &__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
+  &__title {
+    @include type(var(--fs-card-title), normal);
+
+    margin-top: 24px;
+  }
+
+  &__text {
+    margin-top: 8px;
+
+    // на десктопі текстовий блок у макеті вужчий за картку (280 з 324px)
+    @include mq(lg) {
+      max-width: var(--card-text-w);
+    }
+  }
+
+  &__price {
+    margin-top: 12px;
+    font-weight: var(--fw-bold);
+    letter-spacing: 0;
+  }
+}

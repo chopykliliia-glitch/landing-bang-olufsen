@@ -1,0 +1,7 @@
+section#recommended.recommended.l-section(aria-labelledby='recommended-title')
+  .l-grid
+    +section-title('recommended-title', 'Recommended').recommended__title
+    ul.l-grid__sub.recommended__list
+      each product in products
+        li.recommended__item
+          +product-card(product)

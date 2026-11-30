@@ -1,0 +1,10 @@
+@use '../abstracts' as *;
+
+// Заголовок секції (Recommended, Sound. Vision., Timeless…, Contact us): 32 / 40 / 48px
+.section-title {
+  @include type(var(--fs-h2));
+
+  &__line {
+    display: block;
+  }
+}
