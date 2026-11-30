@@ -1,0 +1,45 @@
+@use '../abstracts' as *;
+
+// Перший екран. Кадрування за фреймами Image logic:
+// десктоп — FILL WIDTH, по центру вертикально; планшет / мобільний — FILL HEIGHT,
+// окремий портретний кадр (art direction через <source media>), центрований по горизонталі.
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: var(--hero-h);
+  overflow: hidden;
+  color: var(--color-white);
+  background-color: var(--color-text);
+
+  &__picture {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+
+    @include mq(lg) {
+      object-position: 0 50%;
+    }
+  }
+
+  &__content {
+    position: relative;
+    padding-bottom: var(--hero-pb);
+  }
+
+  &__title {
+    @include type(var(--fs-h1));
+
+    grid-column: 1 / -1;
+  }
+
+  &__line {
+    display: block;
+  }
+}

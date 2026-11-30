@@ -1,0 +1,26 @@
+//- Перший екран: портретний кадр до 1260px і горизонтальний — від 1260px (art direction)
+section.hero(aria-labelledby='hero-title')
+  +picture(
+    'hero-landscape',
+    [1280, 1920, 2560],
+    '100vw',
+    'Beosound Balance speaker in light oak on a black marble stand next to linen cushions',
+    {
+      width: 2880,
+      height: 1620,
+      eager: true,
+      pictureClass: 'hero__picture',
+      imgClass: 'hero__img',
+      art: {
+        name: 'hero-portrait',
+        widths: [640, 860, 1214],
+        sizes: '(min-width: 744px) 744px, 426px',
+        media: '(min-width: 1260px)',
+      },
+    },
+  )
+  .l-grid.hero__content
+    h1#hero-title.hero__title
+      span.hero__line Your senses.
+      = ' '
+      span.hero__line Set free.
