@@ -1,0 +1,49 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "rules": {
+    "selector-class-pattern": [
+      "^(?:(?:l|is|has)-)?[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$",
+      {
+        "resolveNestedSelectors": true,
+        "message": "Клас має відповідати BEM (block__element--modifier); layout — з префіксом l-, стани — is- / has-"
+      }
+    ],
+    "max-nesting-depth": 3,
+    "selector-max-id": 0,
+    "selector-max-type": [
+      0,
+      {
+        "message": "Тегові селектори — лише в base/"
+      }
+    ],
+    "declaration-no-important": true,
+    "media-feature-range-notation": "prefix",
+    "no-descending-specificity": null,
+    "selector-pseudo-class-no-unknown": [
+      true,
+      {
+        "ignorePseudoClasses": ["user-invalid", "user-valid"]
+      }
+    ],
+    "scss/function-no-unknown": [
+      true,
+      {
+        "ignoreFunctions": ["rem", "grid"]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/base/**/*.scss"],
+      "rules": {
+        "selector-max-type": null,
+        "selector-max-class": [
+          0,
+          {
+            "message": "У base/ — жодного класу (SMACSS)"
+          }
+        ]
+      }
+    }
+  ]
+}
