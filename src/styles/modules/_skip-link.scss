@@ -1,0 +1,19 @@
+@use '../abstracts' as *;
+
+// Посилання «до вмісту»: видиме лише у фокусі з клавіатури
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-weight: var(--fw-bold);
+  color: var(--color-white);
+  background-color: var(--color-text);
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}

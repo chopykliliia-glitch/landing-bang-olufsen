@@ -1,0 +1,11 @@
+// Логотип Bang & Olufsen (SVG з макета, колір через currentColor)
+.logo {
+  display: block;
+  flex-shrink: 0;
+  color: var(--color-text);
+
+  &__img {
+    width: var(--logo-w);
+    height: var(--logo-h);
+  }
+}

@@ -1,0 +1,20 @@
+@use '../abstracts' as *;
+
+// Іконка бургер-меню. Стан hover (Header Hovers): верхня й нижня лінії коротшають.
+// Окремого файлу для hover-іконки немає — стан отримано стилями.
+.burger {
+  &__line {
+    transform-box: fill-box;
+    transform-origin: left center;
+
+    @include transition-safe(transform 0.2s ease);
+  }
+
+  &:hover &__line--top {
+    transform: scaleX(0.722);
+  }
+
+  &:hover &__line--bottom {
+    transform: scaleX(0.5);
+  }
+}

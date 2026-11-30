@@ -1,0 +1,11 @@
+//- Шапка поверх hero: логотип, телефон (номер з'являється при наведенні), бургер
+header#top.l-header
+  .l-container.topbar
+    a.logo(href='#top', aria-label=`${site.name} — home`)
+      +icon('logo').logo__img
+    .topbar__actions
+      a.phone-link(href=`tel:${site.phone.href}`)
+        span.phone-link__number= site.phone.short
+        +icon('phone').phone-link__icon
+      a.icon-button.burger(href='#menu', aria-label='Open menu', aria-controls='menu')
+        +burger-icon

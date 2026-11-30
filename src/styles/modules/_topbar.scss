@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+// Рядок шапки: логотип ліворуч, кнопки праворуч.
+// Один блок для шапки сторінки і для шапки відкритого меню.
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+
+  &__actions {
+    display: flex;
+    gap: var(--header-gap);
+    align-items: center;
+  }
+}

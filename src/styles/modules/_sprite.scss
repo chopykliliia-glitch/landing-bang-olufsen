@@ -1,0 +1,7 @@
+// SVG-спрайт з символами іконок не займає місця на сторінці
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}

@@ -1,0 +1,8 @@
+@use '../abstracts' as *;
+
+// Глобальні стани (SMACSS State): префікси is- / has-
+
+// Елемент прихований візуально, але доступний для скрінрідерів (підписи полів форми)
+.is-visually-hidden {
+  @include visually-hidden;
+}

@@ -1,0 +1,76 @@
+@use '../abstracts' as *;
+
+// Меню-оверлей без JavaScript (фрейми Menu 320 / 744 / 1260).
+// Відкривається посиланням на #menu (псевдоклас :target), закривається посиланням на #top
+// або переходом за будь-яким пунктом меню. Поки меню закрите — visibility: hidden,
+// тож його посилання не потрапляють у порядок Tab.
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  visibility: hidden;
+  opacity: 0;
+
+  @include transition-safe(opacity 0.2s ease, visibility 0.2s);
+
+  &:target {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  &__body {
+    padding-top: var(--menu-pt);
+    padding-bottom: 48px;
+  }
+
+  &__list {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+
+  &__link {
+    @include type(var(--fs-menu), normal);
+
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 6px;
+    }
+  }
+
+  &__contacts {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+    margin-top: 44px;
+  }
+
+  &__phone,
+  &__cta {
+    @include type(var(--fs-body), normal, 700, var(--ls-caps));
+
+    text-decoration: none;
+  }
+
+  &__cta {
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 8px;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  &__phone:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 8px;
+  }
+}
