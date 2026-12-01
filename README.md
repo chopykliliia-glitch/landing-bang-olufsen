@@ -4,7 +4,7 @@
 
 - **Варіант:** 1 — Bang & Olufsen, методологія BEM + SMACSS
 - **Макет:** [Figma — BOSE New Version, сторінка `v2 B&O`](https://www.figma.com/design/xIVUXiPZ3hdpEFiIC0qbTL/BOSE-New-Version?node-id=6817-432)
-- **Демо (GitHub Pages):** https://&lt;ваш-логін&gt;.github.io/landing-bang-olufsen/
+- **Демо (GitHub Pages):** https://chopykliliia-glitch.github.io/landing-bang-olufsen/
 
 ## Вимоги до середовища
 
